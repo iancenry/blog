@@ -24,16 +24,7 @@ export const createPost = mutation({
 
 export const getPosts = query({
   handler: async (ctx) => {
-    const user = await authComponent.safeGetAuthUser(ctx);
-    if (!user) {
-      throw new ConvexError('Not authenticated');
-    }
-
-    const posts = await ctx.db
-      .query('posts')
-      .filter((post) => post.eq(post.field('authorId'), user._id))
-      .order('desc')
-      .collect();
+    const posts = await ctx.db.query('posts').order('desc').collect();
     return posts;
   }
 });

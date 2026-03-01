@@ -1,4 +1,3 @@
-'use client';
 import {
   Card,
   CardContent,
@@ -8,9 +7,10 @@ import {
 } from '@/app/components/ui/card';
 
 import { api } from '@/convex/_generated/api';
-import { useQuery } from 'convex/react';
+import { fetchQuery } from 'convex/nextjs';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Suspense } from 'react';
 
 const BLOG_IMAGES = [
   'https://plus.unsplash.com/premium_photo-1730805336219-47b46c34dc74?q=80&w=2600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
@@ -20,9 +20,64 @@ const BLOG_IMAGES = [
   'https://images.unsplash.com/photo-1755018237558-5f9edc544504?q=80&w=1335&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
 ];
 
-export default function Blog() {
-  const data = useQuery(api.posts.getPosts);
+function BlogSkeleton() {
+  return (
+    <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
+      {Array.from({ length: 6 }).map((_, i) => (
+        <Card key={i} className='overflow-hidden pt-0 animate-pulse'>
+          <div className='h-48 w-full bg-muted' />
+          <CardHeader>
+            <div className='h-5 w-3/4 bg-muted rounded' />
+            <div className='h-4 w-1/4 bg-muted rounded mt-2' />
+          </CardHeader>
+          <CardContent>
+            <div className='space-y-2'>
+              <div className='h-4 w-full bg-muted rounded' />
+              <div className='h-4 w-5/6 bg-muted rounded' />
+              <div className='h-4 w-2/3 bg-muted rounded' />
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
+}
 
+async function BlogList() {
+  const data = await fetchQuery(api.posts.getPosts);
+
+  return (
+    <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
+      {data?.map((post, index) => (
+        <Link key={post._id} href={`/blog/${post._id}`}>
+          <Card className='overflow-hidden hover:shadow-lg transition-shadow pt-0'>
+            <div className='relative h-48 w-full'>
+              <Image
+                src={BLOG_IMAGES[index % BLOG_IMAGES.length]}
+                alt={post.title}
+                fill
+                className='object-cover'
+              />
+            </div>
+            <CardHeader>
+              <CardTitle>{post.title}</CardTitle>
+              <CardDescription>
+                {new Date(post._creationTime).toLocaleDateString()}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className='text-muted-foreground line-clamp-3'>
+                {post.content}
+              </p>
+            </CardContent>
+          </Card>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export default function Blog() {
   return (
     <div className='py-12'>
       <div className='text-center mb-12'>
@@ -34,33 +89,9 @@ export default function Blog() {
         </p>
       </div>
 
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
-        {data?.map((post, index) => (
-          <Link key={post._id} href={`/blog/${post._id}`}>
-            <Card className='overflow-hidden hover:shadow-lg transition-shadow pt-0'>
-              <div className='relative h-48 w-full'>
-                <Image
-                  src={BLOG_IMAGES[index % BLOG_IMAGES.length]}
-                  alt={post.title}
-                  fill
-                  className='object-cover'
-                />
-              </div>
-              <CardHeader>
-                <CardTitle>{post.title}</CardTitle>
-                <CardDescription>
-                  {new Date(post._creationTime).toLocaleDateString()}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className='text-muted-foreground line-clamp-3'>
-                  {post.content}
-                </p>
-              </CardContent>
-            </Card>
-          </Link>
-        ))}
-      </div>
+      <Suspense fallback={<BlogSkeleton />}>
+        <BlogList />
+      </Suspense>
     </div>
   );
 }

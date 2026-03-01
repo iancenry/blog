@@ -28,7 +28,7 @@ export const Navbar = () => {
         </Link>
 
         <div className='flex items-center gap-4'>
-          <Link href='/home' className={buttonVariants({ variant: 'ghost' })}>
+          <Link href='/' className={buttonVariants({ variant: 'ghost' })}>
             Home
           </Link>
           <Link href='/blog' className={buttonVariants({ variant: 'ghost' })}>
