@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { buttonVariants } from '@/app/components/ui/button';
+import { Separator } from '@/app/components/ui/separator';
+import { CommentSection } from '@/app/components/web/comment-section';
 
 const DEFAULT_IMAGE =
   'https://images.unsplash.com/photo-1772307956262-42d4f7696876?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
@@ -64,9 +66,15 @@ export default async function BlogPost({ params }: Props) {
         })}
       </p>
 
+      <Separator className='mb-8' />
+
       <article className='prose dark:prose-invert max-w-none whitespace-pre-wrap'>
         {post.content}
       </article>
+
+      <Separator className='my-8' />
+
+      <CommentSection postId={post._id} />
     </div>
   );
 }
