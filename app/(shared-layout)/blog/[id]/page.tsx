@@ -1,6 +1,6 @@
 import { api } from '@/convex/_generated/api';
 import { Id } from '@/convex/_generated/dataModel';
-import { fetchQuery } from 'convex/nextjs';
+import { fetchQuery, preloadQuery } from 'convex/nextjs';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -74,7 +74,12 @@ export default async function BlogPost({ params }: Props) {
 
       <Separator className='my-8' />
 
-      <CommentSection postId={post._id} />
+      <CommentSection
+        preloadedComments={await preloadQuery(api.comments.getComments, {
+          postId: post._id
+        })}
+        postId={post._id}
+      />
     </div>
   );
 }

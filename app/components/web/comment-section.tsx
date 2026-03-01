@@ -2,7 +2,8 @@
 
 import { api } from '@/convex/_generated/api';
 import { Id } from '@/convex/_generated/dataModel';
-import { useMutation, useQuery } from 'convex/react';
+import { useMutation, usePreloadedQuery } from 'convex/react';
+import type { Preloaded } from 'convex/react';
 import { authClient } from '@/lib/auth-client';
 import {
   Avatar,
@@ -26,9 +27,15 @@ import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-export function CommentSection({ postId }: { postId: Id<'posts'> }) {
+export function CommentSection({
+  preloadedComments,
+  postId
+}: {
+  preloadedComments: Preloaded<typeof api.comments.getComments>;
+  postId: Id<'posts'>;
+}) {
   const { data: session } = authClient.useSession();
-  const comments = useQuery(api.comments.getComments, { postId });
+  const comments = usePreloadedQuery(preloadedComments);
   const addComment = useMutation(api.comments.addComment);
   const deleteComment = useMutation(api.comments.deleteComment);
   const [content, setContent] = useState('');
