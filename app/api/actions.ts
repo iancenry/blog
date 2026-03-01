@@ -4,8 +4,20 @@ import { BlogPostData, BlogPostSchema } from '../schemas/blog';
 import { api } from '@/convex/_generated/api';
 import { redirect } from 'next/navigation';
 import { getToken } from '@/lib/auth-server';
+import type { Id } from '@/convex/_generated/dataModel';
 
-export async function createPostAction(data: BlogPostData) {
+export async function generateImageUploadUrl() {
+  const token = await getToken();
+  return await fetchMutation(api.posts.generateUploadUrl, {}, { token });
+}
+
+export async function createPostAction(formData: FormData) {
+  const data = {
+    title: formData.get('title') as string,
+    content: formData.get('content') as string
+  };
+  const image = formData.get('image') as File | null;
+
   const parsedData = BlogPostSchema.safeParse(data);
 
   if (!parsedData.success) {
@@ -14,11 +26,29 @@ export async function createPostAction(data: BlogPostData) {
 
   const token = await getToken();
 
+  let imageId: Id<'_storage'> | undefined;
+
+  if (image && image.size > 0) {
+    const uploadUrl = await fetchMutation(
+      api.posts.generateUploadUrl,
+      {},
+      { token }
+    );
+    const uploadResult = await fetch(uploadUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': image.type },
+      body: image
+    });
+    const { storageId } = await uploadResult.json();
+    imageId = storageId;
+  }
+
   await fetchMutation(
     api.posts.createPost,
     {
       title: parsedData.data.title,
-      content: parsedData.data.content
+      content: parsedData.data.content,
+      imageId
     },
     { token }
   );

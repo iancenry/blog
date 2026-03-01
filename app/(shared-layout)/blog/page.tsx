@@ -11,6 +11,7 @@ import { fetchQuery } from 'convex/nextjs';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { Skeleton } from '@/app/components/ui/skeleton';
 
 const BLOG_IMAGES = [
   'https://plus.unsplash.com/premium_photo-1730805336219-47b46c34dc74?q=80&w=2600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
@@ -24,17 +25,17 @@ function BlogSkeleton() {
   return (
     <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
       {Array.from({ length: 6 }).map((_, i) => (
-        <Card key={i} className='overflow-hidden pt-0 animate-pulse'>
-          <div className='h-48 w-full bg-muted' />
+        <Card key={i} className='overflow-hidden pt-0'>
+          <Skeleton className='h-48 w-full rounded-none' />
           <CardHeader>
-            <div className='h-5 w-3/4 bg-muted rounded' />
-            <div className='h-4 w-1/4 bg-muted rounded mt-2' />
+            <Skeleton className='h-5 w-3/4' />
+            <Skeleton className='h-4 w-1/4 mt-2' />
           </CardHeader>
           <CardContent>
             <div className='space-y-2'>
-              <div className='h-4 w-full bg-muted rounded' />
-              <div className='h-4 w-5/6 bg-muted rounded' />
-              <div className='h-4 w-2/3 bg-muted rounded' />
+              <Skeleton className='h-4 w-full' />
+              <Skeleton className='h-4 w-5/6' />
+              <Skeleton className='h-4 w-2/3' />
             </div>
           </CardContent>
         </Card>

@@ -5,6 +5,7 @@ export default defineSchema({
   posts: defineTable({
     title: v.string(),
     content: v.string(),
-    authorId: v.string()
+    authorId: v.string(),
+    imageId: v.optional(v.id('_storage'))
   })
 });
