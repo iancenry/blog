@@ -54,7 +54,7 @@ async function BlogList() {
           <Card className='overflow-hidden hover:shadow-lg transition-shadow pt-0'>
             <div className='relative h-48 w-full'>
               <Image
-                src={BLOG_IMAGES[index % BLOG_IMAGES.length]}
+                src={post.imageUrl ?? BLOG_IMAGES[index % BLOG_IMAGES.length]}
                 alt={post.title}
                 fill
                 className='object-cover'
