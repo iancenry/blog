@@ -1,6 +1,12 @@
+import type { Metadata } from 'next';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { buttonVariants } from '../components/ui/button';
+
+export const metadata: Metadata = {
+  title: 'Authentication',
+  description: 'Sign in or create an account.'
+};
 
 interface Props {
   children: React.ReactNode;
@@ -15,9 +21,7 @@ export default function AuthLayout({ children }: Props) {
             <ArrowLeft className=' size-4' size={24} /> Back
           </Link>
         </div>
-        <main className='w-full max-w-md mx-w-auto'>
-          {children}
-        </main>
+        <main className='w-full max-w-md mx-w-auto'>{children}</main>
       </div>
     );
   }

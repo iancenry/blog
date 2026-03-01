@@ -1,5 +1,25 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buttonVariants } from '@/app/components/ui/button';
+
+export const metadata: Metadata = {
+  title: 'Home',
+  description:
+    'A place to share ideas, learn something new, and connect with fellow readers and writers.',
+  openGraph: {
+    title: 'Our Blog',
+    description:
+      'A place to share ideas, learn something new, and connect with fellow readers and writers.',
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1772307956262-42d4f7696876?q=80&w=2670&auto=format&fit=crop',
+        width: 1200,
+        height: 630,
+        alt: 'Our Blog'
+      }
+    ]
+  }
+};
 import {
   Card,
   CardContent,

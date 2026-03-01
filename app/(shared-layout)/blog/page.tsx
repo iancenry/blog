@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import {
   Card,
   CardContent,
@@ -7,6 +8,23 @@ import {
 } from '@/app/components/ui/card';
 
 import { api } from '@/convex/_generated/api';
+
+export const metadata: Metadata = {
+  title: 'Blog',
+  description: 'Insights and updates from our team.',
+  openGraph: {
+    title: 'Blog | Our Blog',
+    description: 'Insights and updates from our team.',
+    images: [
+      {
+        url: 'https://images.unsplash.com/photo-1772307956262-42d4f7696876?q=80&w=2670&auto=format&fit=crop',
+        width: 1200,
+        height: 630,
+        alt: 'Blog'
+      }
+    ]
+  }
+};
 import { fetchQuery } from 'convex/nextjs';
 import Image from 'next/image';
 import Link from 'next/link';
