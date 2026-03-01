@@ -4,6 +4,22 @@ import { api } from '@/convex/_generated/api';
 import { Id } from '@/convex/_generated/dataModel';
 import { useMutation, useQuery } from 'convex/react';
 import { authClient } from '@/lib/auth-client';
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage
+} from '@/app/components/ui/avatar';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger
+} from '@/app/components/ui/alert-dialog';
 import { Button } from '@/app/components/ui/button';
 import { Textarea } from '@/app/components/ui/textarea';
 import { Trash2 } from 'lucide-react';
@@ -75,6 +91,20 @@ export function CommentSection({ postId }: { postId: Id<'posts'> }) {
         )}
         {comments?.map((comment) => (
           <div key={comment._id} className='flex gap-4'>
+            <Avatar className='h-8 w-8'>
+              <AvatarImage
+                src={`https://avatar.vercel.sh/${encodeURIComponent(comment.authorName)}`}
+                alt={comment.authorName}
+              />
+              <AvatarFallback>
+                {comment.authorName
+                  .split(' ')
+                  .map((n) => n[0])
+                  .join('')
+                  .toUpperCase()
+                  .slice(0, 2)}
+              </AvatarFallback>
+            </Avatar>
             <div className='flex-1 space-y-1'>
               <div className='flex items-center justify-between'>
                 <div className='flex items-center gap-2'>
@@ -93,14 +123,34 @@ export function CommentSection({ postId }: { postId: Id<'posts'> }) {
                   </span>
                 </div>
                 {session?.user && comment.authorId === session.user.id && (
-                  <Button
-                    variant='ghost'
-                    size='icon'
-                    className='h-8 w-8 text-muted-foreground hover:text-destructive'
-                    onClick={() => handleDelete(comment._id)}
-                  >
-                    <Trash2 className='h-4 w-4' />
-                  </Button>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button
+                        variant='ghost'
+                        size='icon'
+                        className='h-8 w-8 text-muted-foreground hover:text-destructive'
+                      >
+                        <Trash2 className='h-4 w-4' />
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Delete comment?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          This action cannot be undone. This will permanently
+                          delete your comment.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction
+                          onClick={() => handleDelete(comment._id)}
+                        >
+                          Delete
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
                 )}
               </div>
               <p className='text-sm'>{comment.content}</p>
