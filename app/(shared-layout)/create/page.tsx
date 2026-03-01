@@ -1,4 +1,5 @@
 'use client';
+import { createPostAction } from '@/app/api/actions';
 import { Button } from '@/app/components/ui/button';
 import {
   Card,
@@ -16,19 +17,15 @@ import {
 import { Input } from '@/app/components/ui/input';
 import { Textarea } from '@/app/components/ui/textarea';
 import { BlogPostData, BlogPostSchema } from '@/app/schemas/blog';
-import { api } from '@/convex/_generated/api';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation } from 'convex/react';
 import { Loader2 } from 'lucide-react';
-import { useRouter } from 'next/dist/client/components/navigation';
 import { useTransition } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
 export default function Create() {
-  const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const mutation = useMutation(api.posts.createPost);
+  // const mutation = useMutation(api.posts.createPost);
 
   const { handleSubmit, control, setValue } = useForm<BlogPostData>({
     resolver: zodResolver(BlogPostSchema),
@@ -41,11 +38,10 @@ export default function Create() {
   const onSubmit = (data: BlogPostData) => {
     startTransition(async () => {
       try {
-        await mutation(data);
+        // await mutation(data);
+        await createPostAction(data);
         setValue('title', '');
         setValue('content', '');
-        toast.success('Post created successfully');
-        router.push('/blog');
       } catch (error) {
         toast.error(
           error instanceof Error ? error.message : 'Failed to create post'
