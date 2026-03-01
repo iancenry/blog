@@ -27,13 +27,12 @@ import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-export function CommentSection({
-  preloadedComments,
-  postId
-}: {
+interface Props {
   preloadedComments: Preloaded<typeof api.comments.getComments>;
   postId: Id<'posts'>;
-}) {
+}
+
+export function CommentSection({ preloadedComments, postId }: Props) {
   const { data: session } = authClient.useSession();
   const comments = usePreloadedQuery(preloadedComments);
   const addComment = useMutation(api.comments.addComment);

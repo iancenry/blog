@@ -20,10 +20,14 @@ export default async function BlogPost({ params }: Props) {
   const { id } = await params;
 
   let post;
+  let preloadedComments;
   try {
-    post = await fetchQuery(api.posts.getPost, {
-      id: id as Id<'posts'>
-    });
+    [post, preloadedComments] = await Promise.all([
+      fetchQuery(api.posts.getPost, { id: id as Id<'posts'> }),
+      preloadQuery(api.comments.getComments, {
+        postId: id as Id<'posts'>
+      })
+    ]);
   } catch {
     notFound();
   }
@@ -74,12 +78,7 @@ export default async function BlogPost({ params }: Props) {
 
       <Separator className='my-8' />
 
-      <CommentSection
-        preloadedComments={await preloadQuery(api.comments.getComments, {
-          postId: post._id
-        })}
-        postId={post._id}
-      />
+      <CommentSection preloadedComments={preloadedComments} postId={post._id} />
     </div>
   );
 }
