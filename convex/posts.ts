@@ -34,6 +34,18 @@ export const createPost = mutation({
   }
 });
 
+export const getPost = query({
+  args: { id: v.id('posts') },
+  handler: async (ctx, { id }) => {
+    const post = await ctx.db.get(id);
+    if (!post) return null;
+    return {
+      ...post,
+      imageUrl: post.imageId ? await ctx.storage.getUrl(post.imageId) : null
+    };
+  }
+});
+
 export const getPosts = query({
   handler: async (ctx) => {
     const posts = await ctx.db.query('posts').order('desc').collect();
