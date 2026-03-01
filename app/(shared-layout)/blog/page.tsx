@@ -10,6 +10,7 @@ import {
 import { api } from '@/convex/_generated/api';
 import { useQuery } from 'convex/react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const BLOG_IMAGES = [
   'https://plus.unsplash.com/premium_photo-1730805336219-47b46c34dc74?q=80&w=2600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
@@ -35,27 +36,29 @@ export default function Blog() {
 
       <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
         {data?.map((post, index) => (
-          <Card key={post._id} className='overflow-hidden'>
-            <div className='relative h-48 w-full'>
-              <Image
-                src={BLOG_IMAGES[index % BLOG_IMAGES.length]}
-                alt={post.title}
-                fill
-                className='object-cover'
-              />
-            </div>
-            <CardHeader>
-              <CardTitle>{post.title}</CardTitle>
-              <CardDescription>
-                {new Date(post._creationTime).toLocaleDateString()}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className='text-muted-foreground line-clamp-3'>
-                {post.content}
-              </p>
-            </CardContent>
-          </Card>
+          <Link key={post._id} href={`/blog/${post._id}`}>
+            <Card className='overflow-hidden hover:shadow-lg transition-shadow pt-0'>
+              <div className='relative h-48 w-full'>
+                <Image
+                  src={BLOG_IMAGES[index % BLOG_IMAGES.length]}
+                  alt={post.title}
+                  fill
+                  className='object-cover'
+                />
+              </div>
+              <CardHeader>
+                <CardTitle>{post.title}</CardTitle>
+                <CardDescription>
+                  {new Date(post._creationTime).toLocaleDateString()}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className='text-muted-foreground line-clamp-3'>
+                  {post.content}
+                </p>
+              </CardContent>
+            </Card>
+          </Link>
         ))}
       </div>
     </div>
