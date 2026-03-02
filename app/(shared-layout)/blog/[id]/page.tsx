@@ -8,6 +8,7 @@ import { ArrowLeft } from 'lucide-react';
 import { buttonVariants } from '@/app/components/ui/button';
 import { Separator } from '@/app/components/ui/separator';
 import { CommentSection } from '@/app/components/web/comment-section';
+import { ActiveReaders } from '@/app/components/web/active-readers';
 import type { Metadata } from 'next';
 
 const DEFAULT_IMAGE =
@@ -107,13 +108,16 @@ export default async function BlogPost({ params }: Props) {
         {post.title}
       </h1>
 
-      <p className='text-sm text-muted-foreground mb-8'>
-        {new Date(post._creationTime).toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric'
-        })}
-      </p>
+      <div className='flex items-center justify-between mb-8'>
+        <p className='text-sm text-muted-foreground'>
+          {new Date(post._creationTime).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          })}
+        </p>
+        <ActiveReaders postId={id} />
+      </div>
 
       <Separator className='mb-8' />
 

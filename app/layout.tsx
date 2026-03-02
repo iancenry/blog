@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
-import { Navbar } from './components/web/navbar';
 import { ThemeProvider } from '@/app/components/web/theme-provider';
 import { ConvexClientProvider } from './ConvexClientProvider';
 import { Toaster } from './components/ui/sonner';
