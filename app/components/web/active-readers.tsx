@@ -22,7 +22,9 @@ export function ActiveReaders({ postId }: { postId: string }) {
       <span className='text-sm text-muted-foreground'>
         {readers.length} {readers.length === 1 ? 'reader' : 'readers'} now
       </span>
-      <FacePile presenceState={readers} />
+      <div className='text-black'>
+        <FacePile presenceState={readers} />
+      </div>
     </div>
   );
 }
