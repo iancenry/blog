@@ -7,7 +7,15 @@ export default defineSchema({
     content: v.string(),
     authorId: v.string(),
     imageId: v.optional(v.id('_storage'))
-  }),
+  })
+    .searchIndex('search_title', {
+      searchField: 'title',
+      filterFields: ['authorId']
+    })
+    .searchIndex('search_content', {
+      searchField: 'content',
+      filterFields: ['authorId']
+    }),
   comments: defineTable({
     postId: v.id('posts'),
     authorId: v.string(),

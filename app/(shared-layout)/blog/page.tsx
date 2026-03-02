@@ -30,6 +30,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { Skeleton } from '@/app/components/ui/skeleton';
+import BlogPageClient from './blog-page-client';
 
 const BLOG_IMAGES = [
   'https://plus.unsplash.com/premium_photo-1730805336219-47b46c34dc74?q=80&w=2600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
@@ -108,9 +109,11 @@ export default function Blog() {
         </p>
       </div>
 
-      <Suspense fallback={<BlogSkeleton />}>
-        <BlogList />
-      </Suspense>
+      <BlogPageClient>
+        <Suspense fallback={<BlogSkeleton />}>
+          <BlogList />
+        </Suspense>
+      </BlogPageClient>
     </div>
   );
 }

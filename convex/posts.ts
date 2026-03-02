@@ -57,3 +57,35 @@ export const getPosts = query({
     );
   }
 });
+
+export const searchPosts = query({
+  args: { query: v.string() },
+  handler: async (ctx, { query }) => {
+    const titleResults = await ctx.db
+      .query('posts')
+      .withSearchIndex('search_title', (q) => q.search('title', query))
+      .take(20);
+
+    const contentResults = await ctx.db
+      .query('posts')
+      .withSearchIndex('search_content', (q) => q.search('content', query))
+      .take(20);
+
+    // Merge and deduplicate by _id, preserving title-match priority
+    const seen = new Set<string>();
+    const merged = [];
+    for (const post of [...titleResults, ...contentResults]) {
+      if (!seen.has(post._id)) {
+        seen.add(post._id);
+        merged.push(post);
+      }
+    }
+
+    return Promise.all(
+      merged.map(async (post) => ({
+        ...post,
+        imageUrl: post.imageId ? await ctx.storage.getUrl(post.imageId) : null
+      }))
+    );
+  }
+});
